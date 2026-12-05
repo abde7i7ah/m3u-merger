@@ -1,0 +1,11 @@
+{
+  "name": "m3u-merger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Combine two M3U playlists in the browser, remove duplicate URLs and copy the result.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

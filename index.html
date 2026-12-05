@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3U Merger — combine two IPTV playlists in your browser</title>
+<meta name="description" content="Merge two M3U playlists in your browser. Keep or remove duplicate stream URLs, count the entries and copy the merged playlist. Nothing is uploaded.">
+<meta name="theme-color" content="#05060b">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M3U Merger">
+<meta property="og:description" content="Combine two M3U playlists, remove duplicate URLs and copy the result. Runs entirely in your browser.">
+<meta property="og:url" content="https://www.vivo4k.com/blog/m3u-merger">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://www.vivo4k.com/blog/m3u-merger">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060b'/%3E%3Cpath d='M14 20h36M14 32h24M14 44h30' stroke='%237fe7ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "M3U Merger",
+  "url": "https://www.vivo4k.com/blog/m3u-merger",
+  "sameAs": "https://github.com/abde7i7ah/m3u-merger",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Combine two M3U playlists, remove duplicate stream URLs and copy the merged result. The merge runs in the browser and nothing is uploaded.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="M3U Merger home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h15"/></svg>
+      </span>
+      <span class="brand-text">M3U Merger</span>
+    </a>
+    <nav class="topnav" aria-label="Project links">
+      <a href="https://github.com/abde7i7ah/m3u-merger">GitHub</a>
+      <a href="https://www.vivo4k.com/blog/m3u-merger?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=m3u_merger">Full guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow">Open source · MIT · runs in your browser</p>
+    <h1>M3U Merger</h1>
+    <p class="lead">
+      Paste two M3U playlists to combine their entries, drop duplicate URLs and copy the merged result. Both playlists stay in the browser. Nothing is uploaded, and no stream is opened.
+    </p>
+  </section>
+
+  <section class="wrap" aria-labelledby="tool-heading">
+    <h2 class="sr-only" id="tool-heading">Merge two playlists</h2>
+    <div class="tool-card">
+      <form id="merge-tool" onsubmit="return false">
+        <div class="form-grid">
+          <div class="field">
+            <label for="merge-a">Playlist A</label>
+            <textarea id="merge-a" rows="8" spellcheck="false" placeholder="#EXTM3U&#10;#EXTINF:-1 tvg-id=&quot;news&quot; group-title=&quot;News&quot;,Daily News&#10;https://example.com/live/news.m3u8"></textarea>
+          </div>
+          <div class="field">
+            <label for="merge-b">Playlist B</label>
+            <textarea id="merge-b" rows="8" spellcheck="false" placeholder="#EXTM3U&#10;#EXTINF:-1 tvg-id=&quot;sport&quot; group-title=&quot;Sport&quot;,Sports One&#10;https://example.com/live/sport.m3u8"></textarea>
+          </div>
+          <div class="field">
+            <label class="check-label" for="merge-dedupe">
+              <input id="merge-dedupe" type="checkbox" checked>
+              Remove duplicate URLs
+            </label>
+          </div>
+          <div class="field">
+            <div class="actions">
+              <button class="btn btn-primary" type="button" id="merge-run">Merge playlists</button>
+              <button class="btn btn-ghost" type="button" id="merge-example">Load example</button>
+              <button class="btn btn-ghost" type="button" id="merge-copy" disabled>Copy merged playlist</button>
+            </div>
+          </div>
+        </div>
+        <div class="callout mt-2" id="merge-output" aria-live="polite">
+          <strong>Your merged playlist appears here.</strong>
+          <p class="mini">Paste two playlists and press merge. Each playlist needs an #EXTM3U header.</p>
+        </div>
+        <label for="merge-result">Merged playlist</label>
+        <textarea id="merge-result" rows="10" readonly spellcheck="false" placeholder="The merged playlist will appear here."></textarea>
+        <p class="form-note">This merger runs in your browser. It does not send your playlists anywhere.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-heading">
+    <h2 id="how-heading">How the merge works</h2>
+    <div class="prose">
+      <p>
+        An M3U playlist is a plain text list. <code>#EXTM3U</code> opens the file, <code>#EXTINF</code> lines describe each channel, and the line after each description holds the stream address. This merger reads the entries from playlist A first, then playlist B, and writes them in that order.
+      </p>
+      <p>
+        The header is taken from playlist A. When <strong>Remove duplicate URLs</strong> is on, the second copy of a stream address is dropped and counted. Clear the checkbox to keep every entry from both lists. Entries with no stream address are skipped and reported.
+      </p>
+      <p>
+        A successful merge reports the entry count, duplicates removed and entries skipped. Copy the result into a new <code>.m3u</code> file and load it in a player you already use.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="checks-heading">
+    <h2 id="checks-heading">What it checks</h2>
+    <ul class="check-grid">
+      <li>
+        <strong>The header</strong>
+        <p>Each playlist must begin with an <code>#EXTM3U</code> line.</p>
+      </li>
+      <li>
+        <strong>Entry pairs</strong>
+        <p>Every <code>#EXTINF</code> description needs a stream address after it.</p>
+      </li>
+      <li>
+        <strong>Duplicate URLs</strong>
+        <p>Repeated stream addresses are removed when the checkbox is on.</p>
+      </li>
+      <li>
+        <strong>The line limit</strong>
+        <p>The two inputs together must stay under 20,000 lines.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">What it cannot tell you</h2>
+    <div class="limits-card">
+      <p>
+        This is a text merge, not a stream test. It does not open any link, so it cannot confirm that a stream is live, that an account is active, that a channel is available in your region, or that you have the right to access the content.
+      </p>
+      <p>
+        It does not validate EPG data, logos, codecs or file permissions. A clean merge means the list was combined as asked, not that the sources behind it are reliable.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>
+      <strong>M3U Merger</strong> · MIT licensed · no uploads, no tracking, no backend.
+    </p>
+    <p class="footer-links">
+      <a href="https://github.com/abde7i7ah/m3u-merger">Source code</a>
+      <a href="https://github.com/abde7i7ah/m3u-merger/issues">Report an issue</a>
+      <a href="https://www.vivo4k.com/blog/m3u-merger?utm_source=github&amp;utm_medium=footer&amp;utm_campaign=m3u_merger">Read the full guide</a>
+    </p>
+  </div>
+</footer>
+
+<script src="merger.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

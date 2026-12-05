@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abde7i7ah.github.io/m3u-merger/sitemap.xml
